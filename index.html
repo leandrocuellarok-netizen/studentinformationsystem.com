@@ -108,6 +108,22 @@ footer h2 span{color:var(--pink)}
 .wa-mark{display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid var(--pink);border-radius:50%;font:bold 17px Arial;margin-right:6px}
 @media(max-width:700px){.poster-section{padding-bottom:42px}.poster-frame{padding:8px}.social-row{display:block}.social-card{margin-bottom:12px}}
 
+
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.friday-letter{padding:48px 0 62px;background:#ff075c;color:#090909;border-top:3px solid #090909;border-bottom:3px solid #090909;margin:16px 0 52px}
+.friday-inner{width:min(900px,calc(100% - 40px));margin:auto}
+.friday-kicker{font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.friday-letter h2{font:900 clamp(48px,9vw,100px)/.86 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.035em;margin:22px 0;max-width:800px}
+.friday-letter h2 em{font-style:normal;color:#fff;text-shadow:3px 3px 0 #090909}
+.friday-copy{font:600 clamp(18px,2.6vw,25px)/1.3 Arial,sans-serif;max-width:720px}
+.friday-note{font:12px 'DM Mono',monospace;text-transform:uppercase;margin:22px 0}
+.friday-form{display:flex;gap:10px;max-width:680px;flex-wrap:wrap}
+.friday-form input{flex:1 1 260px;min-width:0;background:#fff;border:2px solid #090909;border-radius:0;padding:16px;font:14px 'DM Mono',monospace;color:#090909}
+.friday-form button{background:#090909;border:2px solid #090909;color:#fff;padding:14px 20px;font:900 22px 'Barlow Condensed',Impact,sans-serif;cursor:pointer;box-shadow:5px 5px 0 #fff}
+.friday-form button:disabled{opacity:.65;cursor:wait}
+.friday-consent,.friday-status{font:10px 'DM Mono',monospace;line-height:1.55;max-width:680px}
+.friday-status{font-size:12px;font-weight:500;min-height:1em}
+@media(max-width:600px){.friday-letter{padding:36px 0 44px}.friday-form{display:grid}.friday-form button{width:100%}}
 .nova-section{padding:24px 0 72px;border-top:2px solid #090909}.nova-heading{margin:0 0 22px}.nova-heading>span{font:11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}.nova-heading h2{font:900 clamp(42px,8vw,86px)/.84 "Barlow Condensed",Impact,sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:12px 0 0}.nova-heading h2 em{font-style:normal;color:var(--pink);text-shadow:2px 2px 0 #090909}.nova-links{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nova-note{min-height:190px;padding:20px;background:#090909;color:#fff;text-decoration:none;border:2px solid #090909;box-shadow:6px 6px 0 var(--pink);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;transition:transform .15s}.nova-note:hover{transform:translate(-2px,-2px)}.nova-number,.nova-read{font:11px "DM Mono",monospace;letter-spacing:.08em;color:var(--pink)}.nova-note strong{font:900 clamp(23px,3vw,34px)/.98 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}.nova-read{color:#fff;border-bottom:2px solid var(--pink);padding-bottom:4px}@media(max-width:700px){.nova-links{grid-template-columns:1fr}.nova-note{min-height:160px}.nova-section{padding-bottom:48px}}
 .syscom-brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;text-decoration:none;font:34px/.72 "Archivo Black",sans-serif;letter-spacing:-.09em;transform:rotate(-3deg);filter:drop-shadow(3px 3px 0 var(--pink,#ff075c));flex-shrink:0}.syscom-brand span:first-child{color:#090909;text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff}.syscom-brand span:last-child{background:var(--pink,#ff075c);color:#090909;padding:7px 10px 8px;margin-top:5px;border:2px solid #090909}
 .alliance-marquee{width:100%;overflow:hidden;margin-top:20px;padding:7px 0;border-top:1px solid rgba(255,7,92,.65);border-bottom:1px solid rgba(255,7,92,.65);color:#ff075c;background:rgba(255,7,92,.055);font:10px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}.alliance-marquee-track{display:flex;width:max-content;animation:alliance-scroll 34s linear infinite}.alliance-marquee-track span{flex-shrink:0;padding-right:2rem}@keyframes alliance-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.alliance-marquee-track{animation:none}}</style>
@@ -142,7 +158,22 @@ footer h2 span{color:var(--pink)}
   <div class="grid" id="catalog"></div>
  </section>
 
- <section class="poster-section" aria-label="Chica Universitarixxx poster">
+ <section class="friday-letter" aria-labelledby="friday-title">
+ <div class="friday-inner">
+  <div class="friday-kicker">SYSCOM / VIERNES DE FICCIÓN</div>
+  <h2 id="friday-title">UN RELATO PARA <em>TERMINAR LA SEMANA.</em></h2>
+  <p class="friday-copy">Los viernes a las <strong>21:15</strong>, una historia de tono erótico, escrita para leer sin apuro. Y una foto de regalo para cerrar la semana.</p>
+  <p class="friday-note">Un email. Nada más. Sin formularios eternos.</p>
+  <form id="syscomNewsletter" class="friday-form">
+   <label class="sr-only" for="syscomNewsletterEmail">Tu email</label>
+   <input id="syscomNewsletterEmail" name="email" type="email" autocomplete="email" placeholder="TU EMAIL" required maxlength="254">
+   <button type="submit">QUIERO RECIBIRLO ↗</button>
+  </form>
+  <p class="friday-consent">Al suscribirte aceptás recibir este envío semanal de SYSCOM. Podés darte de baja cuando quieras.</p>
+  <p id="syscomNewsletterStatus" class="friday-status" aria-live="polite"></p>
+ </div>
+</section>
+<section class="poster-section" aria-label="Chica Universitarixxx poster">
  <div class="section-title"><h2>Chica Universitarixxx</h2><span>Poster · Marina</span></div>
  <figure class="poster-frame"><img src="assets/6fa313d6-8bd8-4271-a56e-141267fbf4ad.png" alt="Poster de Marina, Chica Universitarixxx" loading="lazy"><figcaption class="poster-caption">Chica Universitarixxx · Universidad · Apuntes · Textos malditos</figcaption></figure>
 </section>
@@ -265,6 +296,35 @@ async function loadRates(){const status=document.getElementById("fxStatus");try{
 const clockZones=[{name:"Argentina",zone:"America/Argentina/Buenos_Aires"},{name:"Chile · Santiago",zone:"America/Santiago"},{name:"México · Ciudad de México",zone:"America/Mexico_City"},{name:"Brasil · São Paulo",zone:"America/Sao_Paulo"},{name:"España · Madrid",zone:"Europe/Madrid"},{name:"Francia · París",zone:"Europe/Paris"},{name:"EE.UU. · Nueva York",zone:"America/New_York"},{name:"Italia · Roma",zone:"Europe/Rome"},{name:"Alemania · Berlín",zone:"Europe/Berlin"}];
 function updateWorldClocks(){const now=new Date();const clocks=clockZones.map((city,index)=>{const parts=new Intl.DateTimeFormat("en-GB",{timeZone:city.zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);const hour=Number(parts.find(p=>p.type==="hour").value),minute=Number(parts.find(p=>p.type==="minute").value);return {...city,index,minutes:hour*60+minute,time:new Intl.DateTimeFormat(currentLanguage==="es"?"es-AR":"en-US",{timeZone:city.zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now)};});const argentina=clocks[0];const others=clocks.slice(1).sort((a,b)=>a.minutes-b.minutes||a.index-b.index);document.getElementById("worldClocks").innerHTML=[argentina,...others].map(c=>'<div class="clock-item"><span class="clock-city">'+c.name+'</span><strong class="clock-time">'+c.time+'</strong></div>').join("");}
 
+const syscomNewsletter=document.getElementById("syscomNewsletter");
+if(syscomNewsletter){
+ const emailInput=document.getElementById("syscomNewsletterEmail");
+ const status=document.getElementById("syscomNewsletterStatus");
+ syscomNewsletter.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const email=emailInput.value.trim().toLowerCase();
+  if(!email||email.length>254){status.textContent="Revisá el email e intentá nuevamente.";return;}
+  const button=syscomNewsletter.querySelector("button");
+  button.disabled=true;status.textContent="Registrando tu suscripción…";
+  try{
+   const response=await fetch("https://mwnvsquprizeolucggod.supabase.co/rest/v1/newsletter_subscribers",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","apikey":"sb_publishable_R0uFamr_nC6XkcQ7gnRhDw_564yMB-C","Prefer":"return=minimal"},
+    body:JSON.stringify({email,source:"syscom",is_active:true})
+   });
+   if(response.status===201||response.status===204){
+    status.textContent="Listo. Revisá tu email: te esperamos el viernes a las 21:15.";
+    syscomNewsletter.reset();
+   }else if(response.status===409){
+    status.textContent="Ese email ya está registrado.";
+   }else{
+    throw new Error("HTTP "+response.status);
+   }
+  }catch(error){
+   status.textContent="No pudimos registrar tu email. Probá nuevamente más tarde.";
+  }finally{button.disabled=false;}
+ });
+}
 const sofiaForm=document.getElementById("sofiaForm");
 if(sofiaForm){
  const input=document.getElementById("sofiaInput");
