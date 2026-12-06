@@ -265,6 +265,45 @@ footer h2 span{color:var(--pink)}
  <div class="jukebox-foot">Elegí un tema para buscarlo y escucharlo en Spotify. La reproducción depende de Spotify y de tu cuenta.</div>
 </div>
 <button class="jukebox-fab" id="punkJukeboxToggle" type="button" aria-controls="punkJukebox" aria-expanded="false">♫ ROCOLA<span>PRESS PLAY / GET LOST</span></button>
+<script>
+(function(){
+ const songs=[
+ ["Bed Chem","Sabrina Carpenter"],["Juno","Sabrina Carpenter"],["Nonsense","Sabrina Carpenter"],["Feather","Sabrina Carpenter"],["Taste","Sabrina Carpenter"],["Espresso","Sabrina Carpenter"],["Please Please Please","Sabrina Carpenter"],
+ ["Earned It","The Weeknd"],["Often","The Weeknd"],["Love Me Like You Do","Ellie Goulding"],["Crazy in Love (Fifty Shades Remix)","Beyoncé"],["I Wanna Be Yours","Arctic Monkeys"],["Streets","Doja Cat"],["Partition","Beyoncé"],["Into You","Ariana Grande"],
+ ["One of the Girls","The Weeknd, JENNIE, Lily-Rose Depp"],["The Hills","The Weeknd"],["You & Me","Disclosure"],["Tadow","Masego & FKJ"],["Glory Box","Portishead"]
+ ];
+ const panel=document.getElementById("punkJukebox");
+ const toggle=document.getElementById("punkJukeboxToggle");
+ const list=document.getElementById("jukeboxTracks");
+ const close=document.getElementById("jukeboxClose");
+ if(!panel||!toggle||!list||!close) return;
+ list.replaceChildren();
+ songs.forEach((song,index)=>{
+  const link=document.createElement("a");
+  link.className="jukebox-track";
+  link.href="https://open.spotify.com/search/"+encodeURIComponent(song[0]+" "+song[1]);
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  const number=document.createElement("span");number.className="jukebox-number";number.textContent=String(index+1).padStart(2,"0");
+  const title=document.createElement("span");title.className="jukebox-song";
+  const name=document.createElement("strong");name.textContent=song[0];
+  const artist=document.createElement("small");artist.textContent=song[1];
+  title.append(name,artist);
+  const play=document.createElement("span");play.className="jukebox-play";play.setAttribute("aria-hidden","true");play.textContent="▶";
+  link.append(number,title,play);list.append(link);
+ });
+ function setOpen(open){
+  panel.hidden=!open;
+  toggle.setAttribute("aria-expanded",String(open));
+  toggle.setAttribute("aria-label",open?"Cerrar rocola":"Abrir rocola");
+ }
+ toggle.addEventListener("click",function(){setOpen(panel.hidden);});
+ close.addEventListener("click",function(){setOpen(false);toggle.focus();});
+ document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!panel.hidden){setOpen(false);toggle.focus();}});
+ setOpen(false);
+})();
+</script>
+
 
 <script>
 const translations={
@@ -406,21 +445,7 @@ if(sofiaForm){
 }
 
 
-const punkJukeboxSongs=[
- ["Bed Chem","Sabrina Carpenter"],["Juno","Sabrina Carpenter"],["Nonsense","Sabrina Carpenter"],["Feather","Sabrina Carpenter"],["Taste","Sabrina Carpenter"],["Espresso","Sabrina Carpenter"],["Please Please Please","Sabrina Carpenter"],
- ["Earned It","The Weeknd"],["Often","The Weeknd"],["Love Me Like You Do","Ellie Goulding"],["Crazy in Love (Fifty Shades Remix)","Beyoncé"],["I Wanna Be Yours","Arctic Monkeys"],["Streets","Doja Cat"],["Partition","Beyoncé"],["Into You","Ariana Grande"],
- ["One of the Girls","The Weeknd, JENNIE, Lily-Rose Depp"],["The Hills","The Weeknd"],["You & Me","Disclosure"],["Tadow","Masego & FKJ"],["Glory Box","Portishead"]
-];
-const jukeboxPanel=document.getElementById("punkJukebox");
-const jukeboxToggle=document.getElementById("punkJukeboxToggle");
-const jukeboxTracks=document.getElementById("jukeboxTracks");
-jukeboxTracks.innerHTML=punkJukeboxSongs.map((song,index)=>{
- const query=encodeURIComponent(song[0]+" "+song[1]);
- return '<a class="jukebox-track" href="https://open.spotify.com/search/'+query+'" target="_blank" rel="noopener noreferrer"><span class="jukebox-number">'+String(index+1).padStart(2,"0")+'</span><span class="jukebox-song"><strong>'+song[0]+'</strong><small>'+song[1]+'</small></span><span class="jukebox-play" aria-hidden="true">▶</span></a>';
-}).join("");
-function toggleJukebox(force){const open=typeof force==="boolean"?force:jukeboxPanel.hidden;jukeboxPanel.hidden=!open;jukeboxToggle.setAttribute("aria-expanded",String(open));}
-jukeboxToggle.addEventListener("click",()=>toggleJukebox());
-document.getElementById("jukeboxClose").addEventListener("click",()=>toggleJukebox(false));
+
 
 updateWorldClocks();setInterval(updateWorldClocks,1000);applyLanguage("es");
 document.getElementById("amount").addEventListener("input",convert);[from,to].forEach(el=>el.addEventListener("change",convert));loadRates();
