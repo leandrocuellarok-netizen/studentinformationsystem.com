@@ -136,7 +136,7 @@ footer h2 span{color:var(--pink)}
 .jukebox-head h2{font:900 34px/.9 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0}
 .jukebox-head p{font:9px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;margin:5px 0 0}
 .jukebox-close{border:2px solid #090909;background:#090909;color:var(--pink);font:900 22px Arial;width:32px;height:32px;cursor:pointer}
-.jukebox-list{padding:8px 12px 12px;overflow:auto;max-height:calc(min(72vh,650px) - 92px)}
+.jukebox-player{padding:12px;background:#090909}.jukebox-player iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:2px solid var(--pink);background:#000}.jukebox-list{padding:8px 12px 12px;overflow:auto;max-height:calc(min(72vh,650px) - 92px)}
 .jukebox-track{display:flex;align-items:center;gap:10px;padding:10px 3px;border-bottom:1px solid #393939;text-decoration:none;color:#fff}
 .jukebox-track:hover,.jukebox-track:focus{background:#202020;outline:2px solid var(--pink);outline-offset:-2px}
 .jukebox-number{flex:0 0 25px;color:var(--pink);font:12px 'DM Mono',monospace}
@@ -260,38 +260,20 @@ footer h2 span{color:var(--pink)}
  </div>
 <div class="alliance-marquee" aria-label="Alianza institucional con Sol Peterson"><div class="alliance-marquee-track"><span>SYSCOM HA REALIZADO UNA ALIANZA INSTITUCIONAL CON SOL PETERSON (QUÉ RICO!!). LOS QUE VENGAN DE PARTE DE ELLA SERÁN TRATADOS MUY MUY MUY BIEN. ✦&nbsp;&nbsp;&nbsp;</span><span aria-hidden="true">SYSCOM HA REALIZADO UNA ALIANZA INSTITUCIONAL CON SOL PETERSON (QUÉ RICO!!). LOS QUE VENGAN DE PARTE DE ELLA SERÁN TRATADOS MUY MUY MUY BIEN. ✦&nbsp;&nbsp;&nbsp;</span></div></div></div></footer>
 <div class="jukebox-panel" id="punkJukebox" hidden aria-label="Rocola punk">
- <div class="jukebox-head"><div><h2>ROCOLA PUNK</h2><p>20 tracks · deseo / ruido / after dark</p></div><button class="jukebox-close" id="jukeboxClose" type="button" aria-label="Cerrar rocola">×</button></div>
- <div class="jukebox-list" id="jukeboxTracks"></div>
- <div class="jukebox-foot">Elegí un tema para buscarlo y escucharlo en Spotify. La reproducción depende de Spotify y de tu cuenta.</div>
+ <div class="jukebox-head"><div><h2>ROCOLA PUNK</h2><p>YOUTUBE MIX · PLAY / PAUSE</p></div><button class="jukebox-close" id="jukeboxClose" type="button" aria-label="Cerrar rocola">×</button></div>
+ <div class="jukebox-player">
+  <iframe id="punkJukeboxPlayer" title="Rocola punk de SYSCOM" src="https://www.youtube.com/embed/videoseries?list=RDshWkJ7uEFxg&autoplay=0&rel=0" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ </div>
+ <div class="jukebox-foot">Reproducción integrada de YouTube. Usá los controles del reproductor para iniciar, pausar y cambiar de tema. Esta lista es un Mix automático de YouTube y su selección puede variar.</div>
 </div>
 <button class="jukebox-fab" id="punkJukeboxToggle" type="button" aria-controls="punkJukebox" aria-expanded="false">♫ ROCOLA<span>PRESS PLAY / GET LOST</span></button>
 <script>
 (function(){
- const songs=[
- ["Bed Chem","Sabrina Carpenter"],["Juno","Sabrina Carpenter"],["Nonsense","Sabrina Carpenter"],["Feather","Sabrina Carpenter"],["Taste","Sabrina Carpenter"],["Espresso","Sabrina Carpenter"],["Please Please Please","Sabrina Carpenter"],
- ["Earned It","The Weeknd"],["Often","The Weeknd"],["Love Me Like You Do","Ellie Goulding"],["Crazy in Love (Fifty Shades Remix)","Beyoncé"],["I Wanna Be Yours","Arctic Monkeys"],["Streets","Doja Cat"],["Partition","Beyoncé"],["Into You","Ariana Grande"],
- ["One of the Girls","The Weeknd, JENNIE, Lily-Rose Depp"],["The Hills","The Weeknd"],["You & Me","Disclosure"],["Tadow","Masego & FKJ"],["Glory Box","Portishead"]
- ];
  const panel=document.getElementById("punkJukebox");
  const toggle=document.getElementById("punkJukeboxToggle");
- const list=document.getElementById("jukeboxTracks");
  const close=document.getElementById("jukeboxClose");
- if(!panel||!toggle||!list||!close) return;
- list.replaceChildren();
- songs.forEach((song,index)=>{
-  const link=document.createElement("a");
-  link.className="jukebox-track";
-  link.href="https://open.spotify.com/search/"+encodeURIComponent(song[0]+" "+song[1]);
-  link.target="_blank";
-  link.rel="noopener noreferrer";
-  const number=document.createElement("span");number.className="jukebox-number";number.textContent=String(index+1).padStart(2,"0");
-  const title=document.createElement("span");title.className="jukebox-song";
-  const name=document.createElement("strong");name.textContent=song[0];
-  const artist=document.createElement("small");artist.textContent=song[1];
-  title.append(name,artist);
-  const play=document.createElement("span");play.className="jukebox-play";play.setAttribute("aria-hidden","true");play.textContent="▶";
-  link.append(number,title,play);list.append(link);
- });
+ const player=document.getElementById("punkJukeboxPlayer");
+ if(!panel||!toggle||!close||!player) return;
  function setOpen(open){
   panel.hidden=!open;
   toggle.setAttribute("aria-expanded",String(open));
