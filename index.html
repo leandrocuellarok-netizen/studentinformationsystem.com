@@ -146,6 +146,38 @@ footer h2 span{color:var(--pink)}
 .jukebox-play{color:var(--pink);font:900 20px Arial}
 .jukebox-foot{padding:9px 14px;background:#171717;color:#aaa;font:9px/1.4 'DM Mono',monospace;text-transform:uppercase;border-top:1px solid #444}
 @media(max-width:500px){.jukebox-fab{right:14px;bottom:14px}.jukebox-panel{right:14px;bottom:78px}.jukebox-list{max-height:calc(72vh - 92px)}}
+
+/* BLACK MILK / PUNK OVERRIDE */
+:root{--paper:#050505;--black:#050505;--white:#fff;--pink:#ff075c}
+html,body{background:#050505!important;color:#f7f7f7!important}
+body{background-color:#050505!important}
+body>.wrap,body>footer{position:relative;z-index:1}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.88;background-repeat:no-repeat;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 1000' preserveAspectRatio='none'%3E%3Cg fill='%23fff' opacity='.92'%3E%3Cpath d='M0 0h190c-18 30-5 45-28 65-17 15-9 36-26 48-12 9-27 4-31-8-5-14 10-24 5-37-6-15-24-8-30 4-8 15 2 27-12 37-14 11-31 3-28-14 2-12 16-20 9-34C43 43 24 58 0 42z'/%3E%3Cpath d='M1440 0h-180c20 24 4 43 26 58 18 13 13 32 30 44 13 9 28 1 29-12 1-14-13-22-8-35 5-14 23-10 31 2 9 14 0 27 15 36 14 9 31-1 26-17-4-12-18-18-12-33 7-17 27-4 43-19z'/%3E%3Cpath d='M0 1000V850c28 12 44-4 60 15 14 17 33 12 46 28 10 13 2 27-11 28-14 2-23-12-36-7-14 6-9 23 3 31 14 9 27 0 37 14 10 14-1 31-17 26-12-4-19-18-33-11-17 8-5 27-19 44z'/%3E%3Cpath d='M1440 1000V850c-28 12-44-4-60 15-14 17-33 12-46 28-10 13-2 27 11 28 14 2 23-12 36-7 14 6 9 23-3 31-14 9-27 0-37 14-10 14 1 31 17 26 12-4 19-18 33-11 17 8 5 27 19 44z'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.88'%3E%3Ccircle cx='95' cy='115' r='10'/%3E%3Ccircle cx='130' cy='145' r='6'/%3E%3Ccircle cx='70' cy='165' r='5'/%3E%3Ccircle cx='1350' cy='130' r='11'/%3E%3Ccircle cx='1310' cy='165' r='6'/%3E%3Ccircle cx='1380' cy='180' r='5'/%3E%3Ccircle cx='100' cy='875' r='9'/%3E%3Ccircle cx='145' cy='845' r='5'/%3E%3Ccircle cx='1335' cy='875' r='10'/%3E%3Ccircle cx='1295' cy='840' r='6'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ff075c' stroke-width='13' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M210 35l35 28-22 25 39 20M1230 50l-30 24 25 26-40 20M35 650l35-20-8 45 40-18M1400 650l-35-20 8 45-40-18'/%3E%3C/g%3E%3Cg fill='%23ff075c'%3E%3Cpath d='M280 0l18 38-15 30 35-8 15 28-3-55 25-25zM1160 0l-18 38 15 30-35-8-15 28 3-55-25-25zM0 450l34-12 10-33 13 34 34 10-34 13-12 34-12-34zM1440 450l-34-12-10-33-13 34-34 10 34 13 12 34 12-34z'/%3E%3C/g%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1}
+footer{position:relative;z-index:1;background:#050505!important;color:#fff!important}
+.intro,.catalog,.tools,.poster-section,.redes-banner,.pay-area{background:transparent!important;color:#f5f5f5!important}
+.intro-manifesto{color:#fff!important}.intro-manifesto em{color:#ccc!important}
+.section-title{border-color:#ff075c!important}.section-title h2,.section-title span{color:#fff}
+.card,.panel,.poster-frame{background:#101010!important;color:#f5f5f5!important;border-color:#ff075c!important;box-shadow:5px 5px 0 #ff075c!important}
+.card h3,.card p,.panel h2,.field label,.poster-caption{color:#f5f5f5!important}
+.small,.sub{color:#c7c7c7!important}
+.field input,.field select,.friday-form input{background:#080808!important;color:#fff!important;border:1px solid #ff075c!important}
+.notice{background:#171717!important;color:#fff!important}
+.clock-item{background:#111!important;color:#fff!important;border-color:#ff075c!important}
+.clock-item:first-child{background:#ff075c!important;color:#050505!important}
+.result{background:#000!important;border:1px solid #ff075c}
+.price.int{background:#ff075c!important;color:#050505!important}
+.friday-letter{background:#050505!important;color:#fff!important;border-color:#ff075c!important}
+.friday-form input{color:#fff!important}
+.friday-form button{box-shadow:4px 4px 0 #ff075c!important}
+.poster-frame{padding:12px}
+.social-card{background:#101010!important;border-color:#ff075c!important}
+.pay-link,.contact-link{box-shadow:5px 5px 0 #ff075c!important}
+.value-sticker{background:#ff075c!important;color:#050505!important;border-color:#fff!important;box-shadow:6px 6px 0 #fff!important}
+.value-sticker strong{background:#050505!important;color:#ff075c!important}
+.jukebox-panel{background:#050505!important}
+body:before{z-index:10;opacity:.08}
+@media(max-width:700px){body:after{opacity:.55;background-size:100% 100%}}
 </style>
 </head>
 <body>
