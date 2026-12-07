@@ -35,6 +35,31 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opa
 .sofia-compose button{border:2px solid #111;background:var(--pink);padding:0 18px;font:900 17px 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;cursor:pointer}
 .disclaimer{padding:0 14px 14px;font:10px/1.4 'DM Mono',monospace;color:#666}
 @media(max-width:700px){.topline{height:78px}.sofia-shell{grid-template-columns:1fr}.sofia-manifesto{min-height:230px}.sofia-chat{min-height:470px}.section-title{align-items:center;gap:12px}.section-title span{text-align:right}}
+
+/* SOFIA IMMERSIVE PORTRAIT */
+.sofia-portal-trigger{display:block;position:relative;width:100%;max-width:360px;height:320px;margin:0 auto 12px;padding:0;border:0;background:transparent;cursor:pointer;isolation:isolate}
+.sofia-portal-trigger:after{content:"TOCÁ PARA ENTRAR";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:9px 13px;background:var(--pink);color:#090909;border:2px solid #fff;box-shadow:4px 4px #090909;font:900 14px 'Barlow Condensed',Impact,sans-serif;letter-spacing:.08em;white-space:nowrap;transition:transform .2s}
+.sofia-portal-trigger:hover:after,.sofia-portal-trigger:focus-visible:after{transform:translate(-50%,-5px)}
+.sofia-portal-trigger .sofia-profile{height:100%;width:100%;margin:0;transition:transform .45s ease,filter .45s ease;filter:drop-shadow(0 0 0 rgba(255,7,92,0))}
+.sofia-portal-trigger:hover .sofia-profile{transform:scale(1.035);filter:drop-shadow(0 0 18px rgba(255,7,92,.55))}
+.sofia-portal-trigger:focus-visible{outline:3px solid var(--pink);outline-offset:5px}
+.sofia-immersive{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(18px,4vw,42px);border:0;background:radial-gradient(ellipse at 50% 42%,#351020 0%,#10060c 48%,#030303 100%);color:#fff;overflow:hidden}
+.sofia-immersive[open]{display:grid;place-items:center;animation:sofiaFadeIn .45s ease both}
+.sofia-immersive::backdrop{background:#000}
+.sofia-immersive:before,.sofia-immersive:after{content:"";position:absolute;width:65vw;height:65vw;border:1px solid rgba(255,7,92,.28);border-radius:50%;pointer-events:none;animation:sofiaOrbit 18s linear infinite}
+.sofia-immersive:after{width:85vw;height:85vw;border-style:dashed;animation-direction:reverse;animation-duration:30s}
+.sofia-immersive-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;max-height:100%;width:min(680px,100%)}
+.sofia-immersive-image{display:block;max-width:min(72vw,520px);max-height:72vh;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,7,92,.42));animation:sofiaFloat 5s ease-in-out infinite}
+.sofia-immersive-kicker{font:11px 'DM Mono',monospace;letter-spacing:.22em;color:var(--pink);text-transform:uppercase}
+.sofia-immersive-title{margin:0;font:900 clamp(36px,8vw,76px)/.85 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.sofia-immersive-subtitle{margin:0;color:#d7cbd0;font:11px 'DM Mono',monospace;letter-spacing:.12em}
+.sofia-immersive-close{position:absolute;z-index:3;top:18px;right:18px;border:2px solid #fff;background:var(--pink);color:#090909;padding:10px 15px;font:900 16px 'Barlow Condensed',Impact,sans-serif;cursor:pointer;box-shadow:4px 4px #fff}
+@keyframes sofiaFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sofiaFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.015)}}
+@keyframes sofiaOrbit{to{transform:rotate(360deg)}}
+@media(max-width:700px){.sofia-portal-trigger{height:250px}.sofia-immersive{padding:64px 14px 24px}.sofia-immersive-image{max-width:90vw;max-height:65vh}.sofia-immersive:before{width:110vw;height:110vw}.sofia-immersive:after{width:140vw;height:140vw}}
+@media(prefers-reduced-motion:reduce){.sofia-immersive[open],.sofia-immersive:before,.sofia-immersive:after,.sofia-immersive-image{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -44,7 +69,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opa
 <div class="section-title"><h1>SOF/IA BARTHES</h1><span>SOFÍA VILLANUEVA · IA</span></div>
 <div class="sofia-shell">
 <section class="sofia-manifesto">
-<img class="sofia-profile" src="/sofia/sofia_retrato_transparente.png" alt="Retrato de Sofía, mitad humana y mitad robot">
+<button class="sofia-portal-trigger" id="sofiaPortalOpen" type="button" aria-label="Abrir experiencia inmersiva de Sofía"><img class="sofia-profile" src="/sofia/sofia_retrato_transparente.png" alt="Retrato de Sofía, mitad humana y mitad robot"><span class="sr-only">Tocá para entrar</span></button>
 <p>Soy curiosa, intensa, un poco ansiosa y bastante difícil de impresionar. <strong>La universidad pública, la imaginación y la libertad de discutir</strong> no se negocian. Lo demás… podemos conversarlo acá o en la cama con un libro de Roland Barthes.</p>
 </section>
 <section class="sofia-chat">
@@ -56,7 +81,23 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opa
 </div>
 </main>
 </div>
+
+<dialog class="sofia-immersive" id="sofiaImmersive" aria-label="Experiencia inmersiva de Sofía">
+ <button class="sofia-immersive-close" id="sofiaPortalClose" type="button" aria-label="Cerrar experiencia">CERRAR ✕</button>
+ <div class="sofia-immersive-inner">
+  <span class="sofia-immersive-kicker">SYSCOM · SOF/IA BARTHES</span>
+  <img class="sofia-immersive-image" src="/sofia/sofia_retrato_transparente.png" alt="Retrato de Sofía">
+  <h2 class="sofia-immersive-title">ENTRA EN MI MUNDO</h2>
+  <p class="sofia-immersive-subtitle">IMAGEN · IDENTIDAD · INTELIGENCIA ARTIFICIAL</p>
+ </div>
+</dialog>
+
 <script>
+const portal=document.getElementById('sofiaImmersive');
+document.getElementById('sofiaPortalOpen').addEventListener('click',()=>{portal.showModal();document.body.style.overflow='hidden';});
+document.getElementById('sofiaPortalClose').addEventListener('click',()=>portal.close());
+portal.addEventListener('click',event=>{if(event.target===portal)portal.close();});
+portal.addEventListener('close',()=>{document.body.style.overflow='';document.getElementById('sofiaPortalOpen').focus();});
 const sofiaForm=document.getElementById("sofiaForm");
 const input=document.getElementById("sofiaInput");
 const messages=document.getElementById("sofiaMessages");
