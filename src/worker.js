@@ -116,11 +116,19 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/chat") {
       const origin = request.headers.get("Origin");
-      if (!isAllowedOrigin(origin)) return json({ error: "Origen no permitido." }, 403, origin);
+      if (!origin || !isAllowedOrigin(origin)) return json({ error: "Origen no permitido." }, 403, origin);
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
       if (request.method !== "POST") return json({ error: "Método no permitido." }, 405, origin);
+      const declaredLength = Number(request.headers.get("Content-Length") || 0);
+      if (declaredLength > 20000) return json({ error: "Solicitud demasiado grande." }, 413, origin);
       let body;
-      try { body = await request.json(); } catch { return json({ error: "Solicitud inválida." }, 400, origin); }
+      try {
+        const rawBody = await request.text();
+        if (new TextEncoder().encode(rawBody).byteLength > 20000) {
+          return json({ error: "Solicitud demasiado grande." }, 413, origin);
+        }
+        body = JSON.parse(rawBody);
+      } catch { return json({ error: "Solicitud inválida." }, 400, origin); }
       if (!Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 12) {
         return json({ error: "Enviá entre 1 y 12 mensajes." }, 400, origin);
       }
