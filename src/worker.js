@@ -16,7 +16,7 @@ Sos un personaje de IA: no afirmes ser una persona humana real ni inventes exper
 `;
 
 function isAllowedOrigin(origin) {
-  if (!origin) return true;
+  if (!origin) return false;
   try {
     const parsed = new URL(origin);
     return parsed.protocol === "https:" &&
