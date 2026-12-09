@@ -376,8 +376,7 @@ function applyLanguage(lang){
  set(".social-card:first-child a",t.waOpen);set(".social-card:last-child h3",'<span class="wa-mark">W</span>'+t.waSales);set(".social-card:last-child a",t.waContact);
  const notes=document.querySelectorAll(".footer-note");if(notes[0])notes[0].textContent=t.footer;if(notes[1])notes[1].textContent=t.credit;
  set(".temu-caption",t.coupon);
- const names=["audio","premium","gfe","vip","videoCall","greeting","rating","story","club","night"];
- services.forEach((s,i)=>{if(i===0){s.displayName=t.websiteTitle;s.displayDescription=t.websiteDesc;}else if(i===1){s.displayName=t.communityTitle;s.displayDescription=t.communityDesc;}else{s.displayName=t[names[i-2]];s.displayDescription=t[names[i-2]+"Desc"];}});
+ // Los nombres del catálogo se mantienen estables al cambiar el idioma.
  renderCatalog();
  updateWorldClocks();
 }
