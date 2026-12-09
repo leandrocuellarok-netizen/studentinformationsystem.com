@@ -164,7 +164,8 @@ export default {
         if (rawBody === null) return json({ error: "Solicitud demasiado grande." }, 413, origin);
         body = JSON.parse(rawBody);
       } catch { return json({ error: "Solicitud inválida." }, 400, origin); }
-      if (!Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 12) {
+      if (!body || typeof body !== "object" || Array.isArray(body) ||
+          !Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 12) {
         return json({ error: "Enviá entre 1 y 12 mensajes." }, 400, origin);
       }
       const contents = [];
@@ -192,19 +193,12 @@ export default {
           signal: AbortSignal.timeout(8000)
         });
 
-        // Primary model first; automatically fall back to a lighter model on temporary overload.
-        let response = await callGemini("gemini-3.8-flash");
-        let data = await response.json();
-        if (response.status === 429 || response.status === 503) {
-          response = await callGemini("gemini-3.5-flash-lite");
-          data = await response.json();
-        }
+        // Do not retry throttled or unavailable upstream requests: retrying can amplify cost and load.
+        const response = await callGemini("gemini-3.8-flash");
         if (!response.ok) {
-          if (response.status === 429 || response.status === 503) {
-            return json({ reply: offlineReply(lastMessage, previousReplies), mode: "automatic_fallback" }, 200, origin);
-          }
           return json({ reply: offlineReply(lastMessage, previousReplies), mode: "automatic_fallback" }, 200, origin);
         }
+        const data = await response.json();
         const answer = data.candidates?.[0]?.content?.parts?.map(part => part.text || "").join("").trim();
         if (!answer) return json({ reply: offlineReply(lastMessage, previousReplies), mode: "automatic_fallback" }, 200, origin);
         return json({ reply: answer }, 200, origin);
