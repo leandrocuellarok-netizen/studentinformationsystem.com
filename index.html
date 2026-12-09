@@ -127,6 +127,23 @@ footer h2 span{color:var(--pink)}
 .nova-section{padding:24px 0 72px;border-top:2px solid #090909}.nova-heading{margin:0 0 22px}.nova-heading>span{font:11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}.nova-heading h2{font:900 clamp(42px,8vw,86px)/.84 "Barlow Condensed",Impact,sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:12px 0 0}.nova-heading h2 em{font-style:normal;color:var(--pink);text-shadow:2px 2px 0 #090909}.nova-links{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nova-note{min-height:190px;padding:20px;background:#090909;color:#fff;text-decoration:none;border:2px solid #090909;box-shadow:6px 6px 0 var(--pink);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;transition:transform .15s}.nova-note:hover{transform:translate(-2px,-2px)}.nova-number,.nova-read{font:11px "DM Mono",monospace;letter-spacing:.08em;color:var(--pink)}.nova-note strong{font:900 clamp(23px,3vw,34px)/.98 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}.nova-read{color:#fff;border-bottom:2px solid var(--pink);padding-bottom:4px}@media(max-width:700px){.nova-links{grid-template-columns:1fr}.nova-note{min-height:160px}.nova-section{padding-bottom:48px}}
 .syscom-brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;text-decoration:none;font:34px/.72 "Archivo Black",sans-serif;letter-spacing:-.09em;transform:rotate(-3deg);filter:drop-shadow(3px 3px 0 var(--pink,#ff075c));flex-shrink:0}.syscom-brand span:first-child{color:#090909;text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff}.syscom-brand span:last-child{background:var(--pink,#ff075c);color:#090909;padding:7px 10px 8px;margin-top:5px;border:2px solid #090909}
 .alliance-marquee{width:100%;overflow:hidden;margin-top:20px;padding:7px 0;border-top:1px solid rgba(255,7,92,.65);border-bottom:1px solid rgba(255,7,92,.65);color:#ff075c;background:rgba(255,7,92,.055);font:10px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}.alliance-marquee-track{display:flex;width:max-content;animation:alliance-scroll 34s linear infinite}.alliance-marquee-track span{flex-shrink:0;padding-right:2rem}@keyframes alliance-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.alliance-marquee-track{animation:none}}
+/* SOL / identidad punk diferenciada: lima eléctrico + azul, misma familia SYSCOM */
+.sol-group{--sol-lime:#c6ff00;--sol-blue:#00d9ff;margin:0 0 64px;padding:24px 18px 28px;background:#090909;color:#fff;border:3px solid var(--sol-lime);box-shadow:9px 9px 0 var(--sol-blue);position:relative;isolation:isolate}
+.sol-group:before{content:"SOL / OTRA FRECUENCIA";position:absolute;top:-13px;right:18px;padding:5px 10px;background:var(--sol-lime);color:#090909;border:2px solid #090909;font:900 12px "DM Mono",monospace;letter-spacing:.08em;transform:rotate(2deg)}
+.sol-group .section-title{border-top:2px solid var(--sol-lime);padding-top:16px}
+.sol-group .section-title h2{color:var(--sol-lime);text-shadow:3px 3px 0 #005d70}
+.sol-group .section-title span{color:var(--sol-blue)}
+.sol-group .card{background:#151515;color:#fff;border:1px solid var(--sol-lime);box-shadow:5px 5px 0 var(--sol-blue)}
+.sol-group .card h3{color:var(--sol-lime)}
+.sol-group .card p{color:#e4e4e4}
+.sol-group .price{background:var(--sol-lime);color:#090909;font-weight:700}
+.sol-group .small{color:#b9eaff}
+.sol-group .pending-card{border-style:dashed;border-color:var(--sol-blue)}
+.sol-group .pending-card .price{background:var(--sol-blue);color:#090909}
+.sol-group .sol-manifesto{font:900 clamp(24px,4vw,42px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;max-width:760px;margin:4px 0 22px;color:#fff}
+.sol-group .sol-manifesto em{font-style:normal;color:var(--sol-lime)}
+@media(max-width:700px){.sol-group{padding:22px 12px 20px;box-shadow:6px 6px 0 var(--sol-blue)}.sol-group:before{right:10px;font-size:10px}}
+
 /* Punk jukebox */
 .jukebox-fab{position:fixed;right:22px;bottom:22px;z-index:30;border:3px solid #090909;background:var(--pink);color:#090909;padding:12px 16px;font:900 23px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;box-shadow:6px 6px 0 #090909;transform:rotate(-3deg);cursor:pointer}
 .jukebox-fab span{display:block;font:10px 'DM Mono',monospace;letter-spacing:.12em;margin-top:4px}
@@ -419,7 +436,11 @@ function renderCatalog(){
    if(s.kind==="pending")return '<article class="card pending-card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price">'+s.price+'</span></div><div class="small">Tarifa propuesta · publicación y reservas pendientes de autorización y confirmación de mayoría de edad</div></article>';
    return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local" data-local="'+s.local+'">Argentina: '+money(s.local,"USD")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: ":"International: ")+money(s.international,"USD")+'</span></div><div class="small">'+(currentLanguage==="es"?"Tarifa por servicio · USD":"Service rate · USD")+'</div></article>';
   }).join("");
-  return '<div class="catalog-group"><div class="section-title"><h2>'+group+'</h2><span>SYSCOM / EXPERIENCIAS</span></div><div class="grid">'+cards+'</div></div>';
+  const isSol=group.includes("SOLANGE");
+  const heading=isSol?"SOLANGE “SOL” MARTÍN":group;
+  const strap=isSol?"PERFIL DIFERENCIAL · CONVERSACIÓN Y COMPAÑÍA":"SYSCOM / EXPERIENCIAS";
+  const manifesto=isSol?'<p class="sol-manifesto">NO ES EL MISMO JUEGO.<br><em>OTRA VOZ. OTRA ACTITUD. OTRO UNIVERSO.</em></p>':"";
+  return '<div class="catalog-group'+(isSol?' sol-group':'')+'"><div class="section-title"><h2>'+heading+'</h2><span>'+strap+'</span></div>'+manifesto+'<div class="grid">'+cards+'</div></div>';
  }).join("");
 }
 renderCatalog();
