@@ -62,7 +62,7 @@ a{color:inherit}
 .section-title h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(42px,7vw,76px);line-height:.9;text-transform:uppercase;margin:0}
 .section-title span{font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase}
 .redes-banner{padding:18px 0 30px}.redes-banner figure{margin:0;border:2px solid #090909;box-shadow:7px 7px 0 var(--pink)}.redes-banner img{display:block;width:100%;height:auto;}.catalog{padding:8px 0 60px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.catalog-group{margin:0 0 54px}.catalog-group .section-title h2{font-size:clamp(30px,5vw,58px)}.pending-card{border-style:dashed}.pending-card .price{background:#111;color:#fff}
 .card{position:relative;background:#fff;border:1px solid #111;padding:20px 20px 18px;min-height:160px;box-shadow:5px 5px 0 #111}
 .card h3{font-family:'Barlow Condensed',Impact,sans-serif;font-size:29px;line-height:1;text-transform:uppercase;margin:0 0 9px}
 .card p{font-size:13px;line-height:1.4;margin:0 0 15px;max-width:540px}
@@ -214,8 +214,8 @@ body:before{z-index:10;opacity:.08}
   <figure><img src="SYSCOM.REDES.png" alt="SYSCOM Redes: comunidad y canales oficiales" loading="lazy"></figure>
  </section>
  <section class="catalog">
-  <div class="section-title"><h2>Catálogo / Servicios</h2><span>SYSCOM · SERVICIOS</span></div>
-  <div class="grid" id="catalog"></div>
+  <div class="section-title"><h2>Servicios y experiencias</h2><span>PLATAFORMA SYSCOM</span></div>
+  <div id="catalog"></div>
  </section>
 
  <section class="friday-letter" aria-labelledby="friday-title">
@@ -342,7 +342,7 @@ body:before{z-index:10;opacity:.08}
 <script>
 const translations={
 es:{
-kicker:"CONOCEME",heroTitle:"Amamos a la <em>chica</em> universitaria",heroText:"Contenido, comunidad y experiencias digitales. Encontranos en Telegram.",heroButton:"Entrar a Telegram ↗",
+kicker:"CONOCEME",heroTitle:"Dos universos. <em>Una plataforma.</em>",heroText:"Comunicación, desarrollo web y experiencias privadas. Conocé a Sofía y Sol.",heroButton:"Entrar a Telegram ↗",
 intro:'<span>SOY LO MEJOR QUE TE PUEDE PASAR.</span><br>Para estudiantes de <strong>COMUNICACIÓN Y AFINES</strong>. Para emprendedores que buscan diseñadora y secretaria piola. Para trasnochados con ganas de dedicarme una poesía <em>(espero que no sólo eso)</em>. Y para cualquiera que todavía tenga hambre de <strong>CULTURA, IDEAS Y RUIDO.</strong>',
 catalog:"Catálogo / Servicios",currency:"Conversor de divisas",currencySub:"Cotizaciones de referencia en vivo · Convertí entre monedas.",amount:"Importe",from:"De",to:"A",estimated:"Resultado estimado",world:"Reloj mundial",worldSub:"Hora local · agenda internacional en vivo",worldNotice:"Argentina aparece primero. Las demás ubicaciones se ordenan según su hora local. La hora de EE.UU. corresponde a Nueva York.",
 posterCaption:"Chica Universitarixxx · Universidad · Apuntes · Textos malditos",contact:"Contacto para",purchase:"comprar.",telegram:"Telegram · @soyuniversitaria ↗",pay:"Abonar por Mercado Pago Argentina ↗",joke:"Mostrá ese comprobante y no chamuyes (jaja)",follow:"Seguir / Contacto",official:"Canales oficiales",waOpen:"◉ Abrir canal de WhatsApp ↗",waSales:"Telegram · Solo ventas",waContact:"Telegram · Solo ventas ↗",footer:"",credit:"SYSCOM — SITIO REALIZADO POR SOFÍA VILLANUEVA - TU CHICA UNIVERSITARIA",coupon:"CUPÓN DE DTO.",
@@ -351,7 +351,7 @@ communityTitle:"Virtual Sexy Assistant · Community Manager",communityDesc:"Pote
 audio:"Audio personalizado",audioDesc:"Mensaje de voz creado según el tema, el tono y la duración acordados.",premium:"Audio premium",premiumDesc:"Audio más extenso con una consigna y estilo definidos previamente.",gfe:"Experiencia GFE · 24 horas",gfeDesc:"Atención personalizada durante 24 horas, con límites y horarios acordados.",vip:"Experiencia VIP · 7 días",vipDesc:"Plan semanal de interacción privada, sujeto a disponibilidad y condiciones.",videoCall:"Videollamada · 15 minutos",videoCallDesc:"Encuentro virtual breve con horario reservado y reglas claras.",greeting:"Saludo en video",greetingDesc:"Video breve personalizado para una ocasión o mensaje especial.",rating:"Rating y devolución",ratingDesc:"Opinión personalizada sobre el material o la consigna que envíes.",story:"Historia interactiva",storyDesc:"Relato por entregas con decisiones que orientan el desarrollo.",club:"Club privado · mensual",clubDesc:"Acceso mensual a publicaciones y contenidos exclusivos del club.",night:"Audio nocturno",nightDesc:"Audio breve de tono relajante, preparado según tus preferencias."
 },
 en:{
-kicker:"GET TO KNOW ME",heroTitle:"We love <em>university</em> girls",heroText:"Content, community and digital experiences. Find us on Telegram.",heroButton:"Join Telegram ↗",
+kicker:"GET TO KNOW ME",heroTitle:"Two worlds. <em>One platform.</em>",heroText:"Communication, web development and private experiences. Meet Sofía and Sol.",heroButton:"Join Telegram ↗",
 intro:"University life, notes, texts, classes, assignments, midterms and finals. <strong>We love university girl content on Telegram.</strong>",
 catalog:"Catalog / Services",currency:"Currency converter",currencySub:"Live reference exchange rates · Convert between currencies.",amount:"Amount",from:"From",to:"To",estimated:"Estimated result",world:"World clock",worldSub:"Local time · live international schedule",worldNotice:"Argentina appears first. Other locations are ordered by their local time. U.S. time is represented by New York.",
 posterCaption:"Chica Universitarixxx · University · Notes · Wicked texts",contact:"Contact to",purchase:"purchase.",telegram:"Telegram · @soyuniversitaria ↗",pay:"Pay with Mercado Pago Argentina ↗",joke:"Show the receipt and don't try to fool me (haha)",follow:"Follow / Contact",official:"Official channels",waOpen:"◉ Open WhatsApp channel ↗",waSales:"Telegram · Sales only",waContact:"Telegram · Sales only ↗",footer:"",credit:"SYSCOM — WEBSITE CREATED BY SOFÍA VILLANUEVA - YOUR UNIVERSITY GIRL",coupon:"DISCOUNT COUPON",
@@ -367,7 +367,7 @@ function applyLanguage(lang){
  const set=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.innerHTML=value;};
  set(".hero-copy h1",t.heroTitle);set(".hero-copy p",t.heroText);set(".hero-cta",t.heroButton);
  const kickerLink=document.querySelector(".kicker a");if(kickerLink)kickerLink.textContent=t.kicker+" ↓";
- set(".intro p",t.intro);set(".catalog .section-title h2",t.catalog);
+ set(".intro p",t.intro);
  set(".tools .panel:first-child h2",t.currency);set(".tools .panel:first-child .sub",t.currencySub);
  set('label[for="amount"]',t.amount);set('label[for="from"]',t.from);set('label[for="to"]',t.to);
  set(".result .sub",t.estimated);set(".tools .panel:last-child h2",t.world);set(".tools .panel:last-child .sub",t.worldSub);set(".tools .notice",t.worldNotice);
@@ -383,25 +383,46 @@ function applyLanguage(lang){
 }
 document.getElementById("languageToggle").addEventListener("click",()=>applyLanguage(currentLanguage==="es"?"en":"es"));
 
-/* Edit these USD values to update the catalog. */
+/* Tarifario SYSCOM: valores base en USD. Pesos argentinos: cotización al contratar. */
 const services=[
-{name:"Sitios web y landing pages con una Chica Universitarixxx",description:"Creamos landing pages profesionales para presentar tu negocio, promocionar tus servicios o impulsar tu marca personal. Diseños modernos, adaptados a celulares y pensados para convertir visitas en consultas y clientes. Incluye imágenes mías antiestrés.",kind:"website"},
-{name:"Virtual Sexy Assistant · Community Manager",description:"Potenciá tu negocio, servicio o marca personal con contenido profesional. Creamos imágenes, videos y copys personalizados para destacar tu propuesta y atraer clientes. Incluye imágenes mías antiestrés.",kind:"community"},
-{name:"Audio personalizado",description:"Mensaje de voz creado según el tema, el tono y la duración acordados.",local:5,international:8},
-{name:"Audio premium",description:"Audio más extenso con una consigna y estilo definidos previamente.",local:10,international:15},
-{name:"Experiencia GFE · 24 horas",description:"Atención personalizada durante 24 horas, con límites y horarios acordados.",local:12,international:20},
-{name:"Experiencia VIP · 7 días",description:"Plan semanal de interacción privada, sujeto a disponibilidad y condiciones.",local:40,international:65},
-{name:"Videollamada · 15 minutos",description:"Encuentro virtual breve con horario reservado y reglas claras.",local:15,international:25},
-{name:"Saludo en video",description:"Video breve personalizado para una ocasión o mensaje especial.",local:8,international:12},
-{name:"Rating y devolución",description:"Opinión personalizada sobre el material o la consigna que envíes.",local:7,international:10},
-{name:"Historia interactiva",description:"Relato por entregas con decisiones que orientan el desarrollo.",local:8,international:8},
-{name:"Club privado · mensual",description:"Acceso mensual a publicaciones y contenidos exclusivos del club.",local:10,international:15},
-{name:"Audio nocturno",description:"Audio breve de tono relajante, preparado según tus preferencias.",local:5,international:8}
+{group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Landing page profesional",description:"Diseño responsive de una página para presentar servicios, captar consultas y convertir visitas en clientes. Incluye estructura, copy inicial y formulario de contacto.",price:"USD 180 desarrollo",extra:"Mantenimiento opcional: USD 25 / mes"},
+{group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Sitio web institucional",description:"Sitio multipágina para empresas, profesionales y proyectos. Arquitectura de contenidos, diseño adaptable, secciones institucionales y contacto.",price:"Desde USD 390",extra:"Mantenimiento opcional: USD 35 / mes"},
+{group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Diagnóstico de comunicación",description:"Auditoría de presencia digital, públicos, mensajes y canales. Entrega de prioridades y plan de acción.",price:"USD 120",extra:"Pago único · informe y reunión de devolución"},
+{group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Comunicación estratégica mensual",description:"Planificación editorial, comunicación institucional, contenidos y seguimiento de resultados.",price:"Desde USD 220 / mes",extra:"Alcance y frecuencia definidos por proyecto"},
+{group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Gestión integral de comunicación",description:"Acompañamiento mensual de marca, contenidos, redes, prensa y coordinación de campañas.",price:"Desde USD 390 / mes",extra:"Servicio premium · propuesta a medida"},
+{group:"SOFÍA VILLANUEVA",name:"Audio personalizado",description:"Mensaje de voz creado según el tema, el tono y la duración acordados.",local:12,international:18},
+{group:"SOFÍA VILLANUEVA",name:"Audio premium",description:"Audio extendido con consigna y estilo definidos previamente.",local:22,international:30},
+{group:"SOFÍA VILLANUEVA",name:"Experiencia privada · 24 horas",description:"Interacción personalizada durante 24 horas, dentro de horarios y límites acordados.",local:45,international:65},
+{group:"SOFÍA VILLANUEVA",name:"Experiencia VIP · 7 días",description:"Plan semanal de interacción privada, sujeto a disponibilidad y condiciones.",local:150,international:220},
+{group:"SOFÍA VILLANUEVA",name:"Videollamada · 15 minutos",description:"Encuentro virtual breve con horario reservado y condiciones claras.",local:30,international:40},
+{group:"SOFÍA VILLANUEVA",name:"Videollamada privada · 60 minutos",description:"Sesión extendida con horario reservado y experiencia personalizada.",local:95,international:120},
+{group:"SOFÍA VILLANUEVA",name:"Saludo personalizado en video",description:"Video breve personalizado para una ocasión o mensaje especial.",local:18,international:25},
+{group:"SOFÍA VILLANUEVA",name:"Historia interactiva",description:"Relato por entregas con decisiones que orientan el desarrollo.",local:15,international:20},
+{group:"SOFÍA VILLANUEVA",name:"Club privado · mensual",description:"Acceso mensual a publicaciones y contenidos exclusivos del club.",local:25,international:35},
+{group:"SOFÍA VILLANUEVA",name:"Audio nocturno",description:"Audio breve de tono relajante, preparado según tus preferencias.",local:12,international:18},
+{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Conversación privada · 20 minutos",description:"Encuentro de conversación individual por videollamada, con horario y condiciones acordadas.",price:"USD 35 Argentina · USD 45 internacional"},
+{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Sesión Confidente · 60 minutos",description:"Espacio privado de escucha y conversación. No constituye terapia ni atención psicológica.",price:"USD 85 Argentina · USD 110 internacional"},
+{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Chat y audios · 1 hora",description:"Intercambio privado por chat y mensajes de voz durante una hora acordada.",price:"USD 35 Argentina · USD 45 internacional"},
+{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Experiencia de compañía · 24 horas",description:"Modalidad de contacto distribuido en el día, con franjas y límites previamente acordados.",price:"USD 65 Argentina · USD 85 internacional"},
+{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Plan semanal",description:"Acompañamiento conversacional durante siete días, sujeto a disponibilidad.",price:"USD 220 Argentina · USD 290 internacional"},
+{group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Plan mensual",description:"Membresía de conversación privada con frecuencia y horarios definidos de antemano.",price:"USD 600 Argentina · USD 780 internacional"}
 ];
 const currencies={ARS:"Peso argentino",USD:"Dólar estadounidense",EUR:"Euro",CLP:"Peso chileno",MXN:"Peso mexicano",PEN:"Sol peruano",COP:"Peso colombiano",CAD:"Dólar canadiense"};
 const money=(n,c)=>new Intl.NumberFormat("es",{style:"currency",currency:c,maximumFractionDigits:c==="COP"||c==="CLP"?0:2}).format(n);
 let rates=null,updatedAt="";
-function renderCatalog(){const t=translations[currentLanguage];document.getElementById("catalog").innerHTML=services.map(s=>{const name=s.displayName||s.name,description=s.displayDescription||s.description;if(s.kind==="website")return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price">'+t.first+'</span><span class="price int">'+t.later+'</span></div><div class="small">'+t.hosting+'</div></article>';if(s.kind==="community")return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price">'+t.plans+'</span></div><div class="small">'+t.custom+'</div></article>';return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local" data-local="'+s.local+'">Argentina: '+money(s.local,"USD")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: desde ":"International: from ")+money(s.international,"USD")+'</span></div><div class="small">'+(currentLanguage==="es"?"Precio inicial de referencia · USD":"Initial reference price · USD")+'</div></article>';}).join("");}
+function renderCatalog(){
+ const root=document.getElementById("catalog");
+ const groups=[...new Set(services.map(s=>s.group))];
+ root.innerHTML=groups.map(group=>{
+  const cards=services.filter(s=>s.group===group).map(s=>{
+   const name=s.displayName||s.name,description=s.displayDescription||s.description;
+   if(s.kind==="fixed")return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price">'+s.price+'</span></div><div class="small">'+s.extra+'</div></article>';
+   if(s.kind==="pending")return '<article class="card pending-card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price">'+s.price+'</span></div><div class="small">Tarifa propuesta · publicación y reservas pendientes de autorización y confirmación de mayoría de edad</div></article>';
+   return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local" data-local="'+s.local+'">Argentina: '+money(s.local,"USD")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: ":"International: ")+money(s.international,"USD")+'</span></div><div class="small">'+(currentLanguage==="es"?"Tarifa por servicio · USD":"Service rate · USD")+'</div></article>';
+  }).join("");
+  return '<div class="catalog-group"><div class="section-title"><h2>'+group+'</h2><span>SYSCOM / EXPERIENCIAS</span></div><div class="grid">'+cards+'</div></div>';
+ }).join("");
+}
 renderCatalog();
 const from=document.getElementById("from"),to=document.getElementById("to");
 for(const [code,name] of Object.entries(currencies)){from.add(new Option(code+" · "+name,code));to.add(new Option(code+" · "+name,code));}
