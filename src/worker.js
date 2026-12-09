@@ -107,8 +107,41 @@ function offlineReply(message, previousReplies = [], history = []) {
 function json(data, status=200, origin=null) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders(origin) }
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      ...corsHeaders(origin)
+    }
   });
+}
+
+async function readBodyLimited(request, maxBytes) {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const body = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(body);
 }
 
 export default {
@@ -121,12 +154,14 @@ export default {
       if (request.method !== "POST") return json({ error: "Método no permitido." }, 405, origin);
       const declaredLength = Number(request.headers.get("Content-Length") || 0);
       if (declaredLength > 20000) return json({ error: "Solicitud demasiado grande." }, 413, origin);
+      const contentType = request.headers.get("Content-Type") || "";
+      if (!contentType.toLowerCase().startsWith("application/json")) {
+        return json({ error: "Tipo de contenido no permitido." }, 415, origin);
+      }
       let body;
       try {
-        const rawBody = await request.text();
-        if (new TextEncoder().encode(rawBody).byteLength > 20000) {
-          return json({ error: "Solicitud demasiado grande." }, 413, origin);
-        }
+        const rawBody = await readBodyLimited(request, 20000);
+        if (rawBody === null) return json({ error: "Solicitud demasiado grande." }, 413, origin);
         body = JSON.parse(rawBody);
       } catch { return json({ error: "Solicitud inválida." }, 400, origin); }
       if (!Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 12) {
