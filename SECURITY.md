@@ -1,6 +1,6 @@
 # SYSCOM security notes
 
-Last reviewed: 2026-12-09
+Last reviewed: 2026-12-09 (review 5)
 
 ## Architecture and trust boundaries
 
@@ -11,14 +11,15 @@ Last reviewed: 2026-12-09
 ## Controls present in the chat Worker
 
 - Only `POST` and CORS preflight `OPTIONS` are accepted at `/chat`.
-- Request bodies are limited to 20,000 bytes, including a check after reading the body.
+- Request bodies are capped at 20,000 bytes while streaming: the Worker counts each chunk and cancels the reader as soon as the limit is exceeded. A declared `Content-Length` above the limit is rejected before reading.
 - The message array is limited to 1–12 entries; each accepted message is trimmed and capped at 1,200 characters.
 - The Gemini credential is read from the `GEMINI_API_KEY` Worker secret, not embedded in browser code.
 - Upstream failures fall back to a local response and do not return provider error bodies to visitors.
 
 ## Open risks and operational requirements
 
-- **Rate limiting is not implemented in application code.** CORS is not an abuse-control mechanism. Configure a Cloudflare rate limit/WAF rule for the Worker endpoint, or introduce a shared Durable Object counter before treating the API as protected against automated abuse. An in-memory per-isolate counter is not an adequate substitute.
+- **Rate limiting is not implemented in the Worker.** CORS and request-size limits are not abuse controls. Configure a Cloudflare rate-limit/WAF rule for the Worker endpoint, or introduce a shared Durable Object counter before treating the API as protected against automated abuse. An in-memory per-isolate counter is not an adequate substitute.
+- The Pages workflow deploys the static site only. The Worker is a separate Cloudflare deployment using `wrangler.jsonc`; a successful Pages run does not prove that a Worker code change is live. Confirm the Worker deployment separately after any `src/worker.js` change.
 - **CSP is not configured.** The current page contains inline scripts and loads Google Analytics, Tag Manager, AdSense, Google Fonts, Supabase, and other external resources. Inventory and test a report-only policy before enforcing CSP; do not add a restrictive policy blindly.
 - The static GitHub Pages response headers are controlled outside the Worker code path. Worker-side API headers do not prove that the public HTML has equivalent headers.
 - TLS and redirect health must be checked independently for all four URLs: `http://www.syscom.sbs`, `https://www.syscom.sbs`, `http://syscom.sbs`, and `https://syscom.sbs`. Record each redirect hop, final URL, certificate hostname coverage, trust chain, and expiry. Do not mark HTTPS resolved until all four reach the canonical HTTPS URL with valid TLS.
