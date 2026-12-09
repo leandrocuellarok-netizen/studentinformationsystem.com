@@ -401,8 +401,8 @@ document.getElementById("languageToggle").addEventListener("click",()=>applyLang
 
 /* Tarifario SYSCOM: valores base en USD. Pesos argentinos: cotización al contratar. */
 const services=[
-{group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Landing page profesional",description:"Diseño responsive de una página para presentar servicios, captar consultas y convertir visitas en clientes. Incluye estructura, copy inicial y formulario de contacto.",local:180000,international:"USD 180 desarrollo",extraLocal:25,extra:"Mantenimiento opcional"},
-{group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Sitio web institucional",description:"Sitio multipágina para empresas, profesionales y proyectos. Arquitectura de contenidos, diseño adaptable, secciones institucionales y contacto.",local:390000,international:"Desde USD 390",extraLocal:35,extra:"Mantenimiento opcional"},
+{group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Landing page profesional",description:"Diseño responsive de una página para presentar servicios, captar consultas y convertir visitas en clientes. Incluye estructura, copy inicial y formulario de contacto.",local:180000,international:"USD 180 desarrollo",extraLocal:25000,extra:"Mantenimiento opcional"},
+{group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Sitio web institucional",description:"Sitio multipágina para empresas, profesionales y proyectos. Arquitectura de contenidos, diseño adaptable, secciones institucionales y contacto.",local:390000,international:"Desde USD 390",extraLocal:35000,extra:"Mantenimiento opcional"},
 {group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Diagnóstico de comunicación",description:"Auditoría de presencia digital, públicos, mensajes y canales. Entrega de prioridades y plan de acción.",local:120000,international:"USD 120",extra:"Pago único · informe y reunión de devolución"},
 {group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Comunicación estratégica mensual",description:"Planificación editorial, comunicación institucional, contenidos y seguimiento de resultados.",local:220000,international:"Desde USD 220 / mes",extra:"Alcance y frecuencia definidos por proyecto"},
 {group:"SYSCOM · COMUNICACIÓN Y WEB",kind:"fixed",name:"Gestión integral de comunicación",description:"Acompañamiento mensual de marca, contenidos, redes, prensa y coordinación de campañas.",local:390000,international:"Desde USD 390 / mes",extra:"Servicio premium · propuesta a medida"},
@@ -425,7 +425,7 @@ const services=[
 {group:"SOLANGE “SOL” MARTÍN · PERFIL EN PREPARACIÓN",kind:"pending",name:"Plan mensual",description:"Membresía de conversación privada con frecuencia y horarios definidos de antemano.",local:600000,international:780}
 ];
 const currencies={ARS:"Peso argentino",USD:"Dólar estadounidense",EUR:"Euro",CLP:"Peso chileno",MXN:"Peso mexicano",PEN:"Sol peruano",COP:"Peso colombiano",CAD:"Dólar canadiense"};
-const money=(n,c)=>new Intl.NumberFormat("es",{style:"currency",currency:c,maximumFractionDigits:c==="COP"||c==="CLP"?0:2}).format(n);
+const money=(n,c)=>new Intl.NumberFormat("es",{style:"currency",currency:c,maximumFractionDigits:c==="ARS"||c==="COP"||c==="CLP"?0:2}).format(n);
 let rates=null,updatedAt="";
 function renderCatalog(){
  const root=document.getElementById("catalog");
@@ -433,9 +433,9 @@ function renderCatalog(){
  root.innerHTML=groups.map(group=>{
   const cards=services.filter(s=>s.group===group).map(s=>{
    const name=s.displayName||s.name,description=s.displayDescription||s.description;
-   if(s.kind==="fixed")return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local">Argentina: '+money(s.local,"ARS")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: ":"International: ")+s.international+'</span></div><div class="small">'+s.extra+(s.extraLocal?' · Mantenimiento en Argentina: '+money(s.extraLocal,"ARS"):"")+'</div></article>';
-   if(s.kind==="pending")return '<article class="card pending-card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local">Argentina: '+money(s.local,"ARS")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: ":"International: ")+money(s.international,"USD")+'</span></div><div class="small">Tarifa propuesta · publicación y reservas pendientes de autorización y confirmación</div></article>';
-   return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local">Argentina: '+money(s.local,"ARS")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: ":"International: ")+money(s.international,"USD")+'</span></div><div class="small">'+(currentLanguage==="es"?"Tarifa local fija en pesos argentinos":"Fixed local price in Argentine pesos")+'</div></article>';
+   if(s.kind==="fixed")return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local">Argentina: '+money(s.local,"ARS")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: ":"International: ")+s.international+'</span></div></article>';
+   if(s.kind==="pending")return '<article class="card pending-card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local">Argentina: '+money(s.local,"ARS")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: ":"International: ")+money(s.international,"USD")+'</span></div><div class="small">Publicación y reservas pendientes de autorización y confirmación</div></article>';
+   return '<article class="card"><h3>'+name+'</h3><p>'+description+'</p><div class="prices"><span class="price local">Argentina: '+money(s.local,"ARS")+'</span><span class="price int">'+(currentLanguage==="es"?"Internacional: ":"International: ")+money(s.international,"USD")+'</span></div></article>';
   }).join("");
   const isSol=group.includes("SOLANGE");
   const heading=isSol?"SOLANGE “SOL” MARTÍN":group;
