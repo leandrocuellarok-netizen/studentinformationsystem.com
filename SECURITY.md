@@ -1,6 +1,6 @@
 # SYSCOM security notes
 
-Last reviewed: 2026-12-09 (review 5)
+Last reviewed: 2026-12-09 (review 6)
 
 ## Architecture and trust boundaries
 
@@ -15,6 +15,8 @@ Last reviewed: 2026-12-09 (review 5)
 - The message array is limited to 1–12 entries; each accepted message is trimmed and capped at 1,200 characters.
 - The Gemini credential is read from the `GEMINI_API_KEY` Worker secret, not embedded in browser code.
 - Upstream failures fall back to a local response and do not return provider error bodies to visitors.
+- The Worker validates the parsed JSON top-level value before accessing `messages`, so valid JSON primitives such as `null` produce a controlled 400 response instead of an uncaught property-access error.
+- The Worker does not automatically retry an upstream 429/503 response against a second model. It immediately returns the local fallback to avoid amplifying upstream load and potential API spend. This is not a substitute for a Cloudflare rate-limit rule.
 
 ## Open risks and operational requirements
 
